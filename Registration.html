@@ -1,0 +1,505 @@
+
+{% extends 'Guest/Header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+</head>
+<body>
+
+<form action="" method="POST" enctype="multipart/form-data" onsubmit="return validateForm()">
+
+    {% csrf_token %}
+
+    <h2>Registration Form</h2>
+
+    <!-- Name -->
+    <div>
+        <label for="txtname">Name</label>
+        <input required type="text" name="txtname" id="txtname">
+    </div>
+    <br>
+
+    <!-- Email -->
+    <div>
+        <label for="txtemail">Email</label>
+        <input required type="email" name="txtemail" id="txtemail">
+    </div>
+    <br>
+
+    <!-- Password -->
+    <div>
+        <label for="txtpass">Password</label>
+        <input required type="password" name="txtpass" id="txtpass">
+    </div>
+    <br>
+
+    <!-- Confirm Password -->
+    <div>
+        <label for="txtconpass">Confirm Password</label>
+        <input required type="password" name="txtconpass" id="txtconpass">
+    </div>
+    <br>
+
+    <!-- Contact -->
+    <div>
+        <label for="txtcon">Contact</label>
+        <input required type="text" name="txtcon" id="txtcon">
+    </div>
+    <br>
+
+    <!-- Alternate Contact -->
+    <div>
+        <label for="txtaltcon">Alternate Contact</label>
+        <input type="text" name="txtaltcon" id="txtaltcon">
+    </div>
+    <br>
+
+    <!-- Date of Birth -->
+    <div>
+        <label for="txtdob">Date of Birth</label>
+        <input required type="date" name="txtdob" id="txtdob">
+    </div>
+    <br>
+
+    <!-- Age -->
+    <div>
+        <label for="txtage">Age</label>
+        <input required type="number" name="txtage" id="txtage">
+    </div>
+    <br>
+
+    <!-- Gender -->
+    <div>
+        <label>Gender</label>
+
+        <input type="radio" required name="txtm" id="txtm1" value="Male">
+        <label for="txtm1">Male</label>
+
+        <input type="radio" name="txtm" id="txtm2" value="Female">
+        <label for="txtm2">Female</label>
+
+        <input type="radio" name="txtm" id="txtm3" value="Other">
+        <label for="txtm3">Other</label>
+    </div>
+    <br>
+
+    <!-- Address -->
+    <div>
+        <label for="txtadr">Address</label>
+        <textarea name="txtadr" required id="txtadr"></textarea>
+    </div>
+    <br>
+
+    <!-- Pincode -->
+    <div>
+        <label for="txtpin">Pincode</label>
+        <input required type="text" name="txtpin" id="txtpin">
+    </div>
+    <br>
+
+    <!-- District -->
+    <div>
+        <label for="seldis">District</label>
+        <select name="seldis" id="seldis" required>
+            <option value="">--select--</option>
+            {% for i in dis %}
+                <option value="{{i.id}}">{{i.district_name}}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <br>
+
+    <!-- Place -->
+    <div>
+        <label for="selplace">Place</label>
+        <select name="selplace" id="selplace" required>
+            <option value="">--select--</option>
+        </select>
+    </div>
+    <br>
+
+    <!-- Qualification -->
+    <div>
+        <label for="selqua">Qualification</label>
+        <select name="selqua" id="selqua" required>
+            <option value="">--select--</option>
+            <option value="Plus Two">Plus Two</option>
+            <option value="Diploma">Diploma</option>
+            <option value="Degree">Degree</option>
+            <option value="Post Graduation">Post Graduation</option>
+        </select>
+    </div>
+    <br>
+
+    <!-- Course -->
+    <div>
+        <label for="selcourse">Course</label>
+        <select name="selcourse" id="selcourse" required>
+            <option value="">--select--</option>
+            <option value="BCA">BCA</option>
+            <option value="MCA">MCA</option>
+            <option value="BSc Computer Science">BSc Computer Science</option>
+            <option value="Other">Other</option>
+        </select>
+    </div>
+    <br>
+
+    <!-- Skills -->
+    <div>
+        <label>Skills</label>
+
+        <input type="checkbox" name="skills" value="Python" id="skill1">
+        <label for="skill1">Python</label>
+
+        <input type="checkbox" name="skills" value="Java" id="skill2">
+        <label for="skill2">Java</label>
+
+        <input type="checkbox" name="skills" value="PHP" id="skill3">
+        <label for="skill3">PHP</label>
+
+        <input type="checkbox" name="skills" value="HTML" id="skill4">
+        <label for="skill4">HTML</label>
+    </div>
+    <br>
+
+    <!-- Photo -->
+    <div>
+        <label for="filepho">Photo</label>
+        <input required type="file" name="filepho" id="filepho">
+    </div>
+    <br>
+
+    <!-- Proof -->
+    <div>
+        <label for="filepro">Proof</label>
+        <input required type="file" name="filepro" id="filepro">
+    </div>
+    <br>
+
+    <!-- Resume -->
+    <div>
+        <label for="fileres">Resume</label>
+        <input type="file" name="fileres" id="fileres">
+    </div>
+    <br>
+
+    <!-- Website -->
+    <div>
+        <label for="txtweb">Website</label>
+        <input type="url" name="txtweb" id="txtweb">
+    </div>
+    <br>
+
+    <!-- Terms and Conditions -->
+    <div>
+        <input type="checkbox" name="terms" id="chkterms">
+        <label for="chkterms">I Accept Terms and Conditions</label>
+    </div>
+    <br>
+
+    <!-- Submit -->
+    <div>
+        <button type="submit">Register</button>
+        <button type="reset">Cancel</button>
+    </div>
+
+</form>
+
+</body>
+</html>
+
+<!-- AJAX District and Place -->
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+<script>
+
+    $("#seldis").change(function () {
+
+        var did = $(this).val();
+        var ur = "{% url 'Guest:ajaxplace' %}";
+
+        $.ajax({
+            url: ur,
+            data: { did: did },
+            success: function (data) {
+                $("#selplace").html(data);
+            },
+        });
+
+    });
+
+</script>
+
+
+<!-- JavaScript Validation -->
+
+<script>
+
+function validateForm()
+{
+
+    var name = document.getElementById("txtname").value;
+    var email = document.getElementById("txtemail").value;
+    var pass = document.getElementById("txtpass").value;
+    var conpass = document.getElementById("txtconpass").value;
+    var contact = document.getElementById("txtcon").value;
+    var altcontact = document.getElementById("txtaltcon").value;
+    var dob = document.getElementById("txtdob").value;
+    var age = document.getElementById("txtage").value;
+    var address = document.getElementById("txtadr").value;
+    var pin = document.getElementById("txtpin").value;
+
+    // Name Validation
+
+    var namepattern = /^[A-Z][a-zA-Z ]*$/;
+
+    if(name.trim() == "")
+    {
+        alert("Please Enter Name");
+        return false;
+    }
+    else if(!namepattern.test(name))
+    {
+        alert("Name Must Start With Capital Letter and Allow Only Alphabets");
+        return false;
+    }
+
+
+    // Password Validation
+
+    var passpattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}$/;
+
+    if(!passpattern.test(pass))
+    {
+        alert("Password Must Contain 8 Characters, One Uppercase, One Lowercase and One Number");
+        return false;
+    }
+
+
+    // Confirm Password Validation
+
+    if(pass != conpass)
+    {
+        alert("Password Does Not Match");
+        return false;
+    }
+
+
+    // Contact Validation
+
+    var contactpattern = /^[7-9][0-9]{9}$/;
+
+    if(!contactpattern.test(contact))
+    {
+        alert("Please Enter Valid 10 Digit Contact Number");
+        return false;
+    }
+
+
+    // Alternate Contact Validation
+
+    if(altcontact != "")
+    {
+        if(!contactpattern.test(altcontact))
+        {
+            alert("Please Enter Valid Alternate Contact Number");
+            return false;
+        }
+
+        if(altcontact == contact)
+        {
+            alert("Alternate Contact Must Be Different");
+            return false;
+        }
+    }
+
+
+    // Date of Birth Validation
+
+    var today = new Date();
+    var selecteddate = new Date(dob);
+
+    if(dob == "")
+    {
+        alert("Please Select Date of Birth");
+        return false;
+    }
+    else if(selecteddate >= today)
+    {
+        alert("Date of Birth Cannot Be Today or Future Date");
+        return false;
+    }
+
+
+    // Age Validation
+
+    if(age < 18 || age > 60)
+    {
+        alert("Age Must Be Between 18 and 60");
+        return false;
+    }
+
+
+    // Address Validation
+
+    if(address.trim() == "")
+    {
+        alert("Please Enter Address");
+        return false;
+    }
+
+
+    // Pincode Validation
+
+    var pinpattern = /^[0-9]{6}$/;
+
+    if(!pinpattern.test(pin))
+    {
+        alert("Please Enter Valid 6 Digit Pincode");
+        return false;
+    }
+
+
+    // Gender Validation
+
+    var gender = document.getElementsByName("txtm");
+    var count = 0;
+
+    for(var i = 0; i < gender.length; i++)
+    {
+        if(gender[i].checked)
+        {
+            count++;
+        }
+    }
+
+    if(count == 0)
+    {
+        alert("Please Select Gender");
+        return false;
+    }
+
+
+    // District Validation
+
+    var district = document.getElementById("seldis").value;
+
+    if(district == "")
+    {
+        alert("Please Select District");
+        return false;
+    }
+
+
+    // Place Validation
+
+    var place = document.getElementById("selplace").value;
+
+    if(place == "")
+    {
+        alert("Please Select Place");
+        return false;
+    }
+
+
+    // Qualification Validation
+
+    var qualification = document.getElementById("selqua").value;
+
+    if(qualification == "")
+    {
+        alert("Please Select Qualification");
+        return false;
+    }
+
+
+    // Course Validation
+
+    var course = document.getElementById("selcourse").value;
+
+    if(course == "")
+    {
+        alert("Please Select Course");
+        return false;
+    }
+
+
+    // Photo Validation
+
+    var photo = document.getElementById("filepho").value;
+
+    if(photo == "")
+    {
+        alert("Please Select Photo");
+        return false;
+    }
+
+    var photoext = photo.split('.').pop().toLowerCase();
+
+    if(photoext != "jpg" && photoext != "jpeg" && photoext != "png")
+    {
+        alert("Only JPG, JPEG and PNG Photos Allowed");
+        return false;
+    }
+
+
+    // Proof Validation
+
+    var proof = document.getElementById("filepro").value;
+
+    if(proof == "")
+    {
+        alert("Please Select Proof");
+        return false;
+    }
+
+    var proofext = proof.split('.').pop().toLowerCase();
+
+    if(proofext != "jpg" && proofext != "jpeg" && proofext != "png" && proofext != "pdf")
+    {
+        alert("Only JPG, PNG and PDF Proof Files Allowed");
+        return false;
+    }
+
+
+    // Resume Validation
+
+    var resume = document.getElementById("fileres").value;
+
+    if(resume != "")
+    {
+        var resumeext = resume.split('.').pop().toLowerCase();
+
+        if(resumeext != "pdf" && resumeext != "doc" && resumeext != "docx")
+        {
+            alert("Only PDF and DOC Files Allowed");
+            return false;
+        }
+    }
+
+
+    // Terms Validation
+
+    var terms = document.getElementById("chkterms");
+
+    if(!terms.checked)
+    {
+        alert("Please Accept Terms and Conditions");
+        return false;
+    }
+
+
+    return true;
+
+}
+
+</script>
+
+{% endblock content %}
